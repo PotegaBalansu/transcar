@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TransCar — Pomoc Drogowa 24h | Transport | Wynajem Lawet</title>
+  <meta name="description" content="TransCar Michał Budny — Pomoc Drogowa 24h w całej Europie, mobilny serwis, transport samochodów, wynajem lawet." />
+  <style>
+    :root{
+      --yellow:#FFF3B0;          /* jasny żółty */
+      --yellow-2:#FFE68A;
+      --red:#D30000;             /* strażacka czerwień */
+      --red-2:#A80000;
+      --ink:#1b1b1b;
+      --muted:#555;
+      --card:#ffffff;
+      --bg:#FFFDF3;
+      --shadow: 0 18px 40px rgba(0,0,0,.10);
+      --radius: 18px;
+      --max: 1120px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      color:var(--ink);
+      background: radial-gradient(1200px 700px at 20% -10%, var(--yellow), transparent 55%),
+                  radial-gradient(1200px 700px at 110% 10%, rgba(211,0,0,.14), transparent 55%),
+                  var(--bg);
+    }
+    a{color:inherit}
+
+    /* Top bar */
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,253,243,.72);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+    .wrap{max-width:var(--max); margin:0 auto; padding: 0 18px;}
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 12px 0;
+      gap: 14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap: 10px;
+      text-decoration:none;
+      min-width: 220px;
+    }
+    .mark{
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--red), var(--red-2));
+      box-shadow: 0 10px 24px rgba(211,0,0,.25);
+      position: relative;
+      overflow:hidden;
+    }
+    .mark:before{
+      content:"";
+      position:absolute; inset:-30px;
+      background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.55), transparent 45%);
+      transform: rotate(12deg);
+    }
+    .brand b{display:block; letter-spacing:.3px}
+    .brand small{display:block; color:var(--muted)}
+
+    .menu{display:flex; gap: 10px; flex-wrap:wrap; justify-content:flex-end}
+    .menu a{
+      text-decoration:none;
+      font-weight: 650;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,0,0,.08);
+      background: rgba(255,255,255,.65);
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .menu a:hover{transform: translateY(-1px); background: rgba(255,255,255,.9); border-color: rgba(211,0,0,.25)}
+    .menu a.active{border-color: rgba(211,0,0,.45); box-shadow: 0 10px 24px rgba(0,0,0,.08)}
+
+    .cta{
+      display:flex; gap: 10px; flex-wrap:wrap; justify-content:flex-end;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      text-decoration:none;
+      font-weight: 750;
+      border: 1px solid rgba(0,0,0,.10);
+      background: rgba(255,255,255,.75);
+      box-shadow: 0 12px 26px rgba(0,0,0,.08);
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(211,0,0,.35)}
+    .btn.primary{
+      background: linear-gradient(135deg, var(--red), var(--red-2));
+      color: white;
+      border-color: rgba(255,255,255,.18);
+      box-shadow: 0 18px 42px rgba(211,0,0,.22);
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(0,0,0,.08);
+      color: var(--muted);
+      font-weight: 650;
+    }
+    .dot{width:10px; height:10px; border-radius:999px; background: var(--red); box-shadow: 0 0 0 6px rgba(211,0,0,.14)}
+
+    /* Hero */
+    .hero{
+      padding: 44px 0 18px;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    .heroCard{
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(0,0,0,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .heroCard .inner{padding: 26px;}
+    h1{margin: 0 0 10px; font-size: clamp(30px, 4vw, 44px); line-height: 1.05; letter-spacing: -0.6px;}
+    .lead{margin:0; color: var(--muted); font-size: 16px; line-height: 1.6}
+
+    .heroBadges{display:flex; gap: 10px; flex-wrap:wrap; margin: 16px 0 18px}
+
+    .stats{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .stat{
+      padding: 16px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255,230,138,.58), rgba(255,255,255,.65));
+      border: 1px solid rgba(0,0,0,.08);
+    }
+    .stat b{display:block; font-size: 18px}
+    .stat small{display:block; color: var(--muted); margin-top: 6px; line-height: 1.35}
+
+    .side{
+      display:flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .callout{
+      padding: 18px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(211,0,0,.12), rgba(255,230,138,.55));
+      border: 1px solid rgba(211,0,0,.18);
+      box-shadow: 0 14px 34px rgba(0,0,0,.09);
+    }
+    .callout h3{margin:0 0 6px; font-size: 18px}
+    .callout p{margin:0; color: var(--muted); line-height: 1.5}
+
+    .mini{
+      padding: 18px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(0,0,0,.08);
+      box-shadow: 0 12px 26px rgba(0,0,0,.08);
+    }
+    .mini h3{margin: 0 0 6px; font-size: 16px}
+    .mini ul{margin: 10px 0 0; padding-left: 18px; color: var(--muted); line-height: 1.55}
+
+    /* Sections */
+    section{padding: 26px 0;}
+    .sectionTitle{display:flex; align-items:flex-end; justify-content:space-between; gap: 14px; margin-bottom: 14px;}
+    .sectionTitle h2{margin:0; font-size: 22px; letter-spacing:-.2px}
+    .sectionTitle p{margin:0; color: var(--muted)}
+
+    .grid3{display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px;}
+    .grid2{display:grid; grid-template-columns: repeat(2, 1fr); gap: 14px;}
+
+    .card{
+      background: rgba(255,255,255,.74);
+      border: 1px solid rgba(0,0,0,.08);
+      border-radius: var(--radius);
+      box-shadow: 0 14px 34px rgba(0,0,0,.08);
+      overflow:hidden;
+    }
+    .card .pad{padding: 18px;}
+    .card h3{margin:0 0 8px; font-size: 18px;}
+    .card p{margin:0; color: var(--muted); line-height: 1.55}
+
+    .tagrow{display:flex; gap: 8px; flex-wrap:wrap; margin-top: 12px}
+    .tag{
+      font-size: 12px;
+      font-weight: 750;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255,230,138,.55);
+      border: 1px solid rgba(0,0,0,.08);
+    }
+
+    /* Gallery */
+    .gallery{display:grid; grid-template-columns: 1fr 1fr; gap: 14px;}
+    .photo{
+      position:relative;
+      border-radius: var(--radius);
+      overflow:hidden;
+      border: 1px solid rgba(0,0,0,.08);
+      box-shadow: var(--shadow);
+      background: #fff;
+      cursor: zoom-in;
+    }
+    .photo img{display:block; width:100%; height: 320px; object-fit: cover;}
+    .credit{
+      position:absolute; left: 12px; right: 12px; bottom: 12px;
+      display:flex; justify-content:space-between; align-items:center; gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(0,0,0,.55);
+      color: rgba(255,255,255,.92);
+      font-size: 13px;
+      backdrop-filter: blur(8px);
+    }
+    .credit a{color: rgba(255,255,255,.92)}
+
+    /* Contact */
+    .contact{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .list{
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .list li{padding: 6px 0; border-bottom: 1px dashed rgba(0,0,0,.12)}
+    .list li:last-child{border-bottom:0}
+    .k{color: var(--ink); font-weight: 800; display:inline-block; min-width: 110px}
+
+    form{display:grid; gap: 10px; margin-top: 12px}
+    label{font-size: 13px; font-weight: 750; color: var(--muted)}
+    input, textarea{
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(0,0,0,.10);
+      background: rgba(255,255,255,.85);
+      font: inherit;
+    }
+    textarea{min-height: 120px; resize: vertical}
+
+    footer{
+      padding: 22px 0 30px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Modal */
+    .modal{
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.70);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal.open{display:flex;}
+    .modalBox{
+      width: min(1100px, 96vw);
+      border-radius: 18px;
+      overflow:hidden;
+      background:#000;
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: 0 30px 90px rgba(0,0,0,.55);
+      position:relative;
+    }
+    .modalBox img{width:100%; height: auto; display:block;}
+    .close{
+      position:absolute;
+      top: 12px; right: 12px;
+      width: 44px; height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.20);
+      background: rgba(0,0,0,.40);
+      color: #fff;
+      font-size: 18px;
+      cursor:pointer;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .heroGrid{grid-template-columns: 1fr;}
+      .contact{grid-template-columns: 1fr;}
+    }
+    @media (max-width: 860px){
+      .grid3{grid-template-columns: 1fr;}
+      .grid2{grid-template-columns: 1fr;}
+      .gallery{grid-template-columns: 1fr;}
+      .photo img{height: 280px;}
+      .brand{min-width: auto;}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar" id="top">
+    <div class="wrap">
+      <div class="nav">
+        <a class="brand" href="#top" aria-label="TransCar — strona główna">
+          <span class="mark" aria-hidden="true"></span>
+          <span>
+            <b>TransCar</b>
+            <small>Pomoc drogowa 24h • Europa</small>
+          </span>
+        </a>
+
+        <nav class="menu" aria-label="Nawigacja">
+          <a href="#oferta">Oferta</a>
+          <a href="#dlaczego">Dlaczego my</a>
+          <a href="#lawety">Lawety</a>
+          <a href="#kontakt">Kontakt</a>
+        </nav>
+
+        <div class="cta">
+          <a class="btn primary" href="tel:+48604553295" aria-label="Zadzwoń +48 604 553 295">Zadzwoń 24h</a>
+          <a class="btn" href="#kontakt">Wyślij zapytanie</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="heroGrid">
+          <div class="heroCard">
+            <div class="inner">
+              <span class="pill"><span class="dot" aria-hidden="true"></span> Dostępność 24/7 — Polska i Europa</span>
+              <h1>TransCar Michał Budny — holowanie, transport i wynajem lawet</h1>
+              <p class="lead">
+                Pomoc drogowa 24h na terenie całej Europy. Holowanie aut osobowych i dostawczych, mobilny serwis i wulkanizacja,
+                bezpieczny transport pojazdów oraz wynajem lawet.
+              </p>
+
+              <div class="heroBadges" aria-label="Kluczowe informacje">
+                <span class="pill">Goczałkowice‑Zdrój</span>
+                <span class="pill">ul. Żeromskiego 21</span>
+                <span class="pill">+48 604 553 295</span>
+              </div>
+
+              <div class="stats">
+                <div class="stat">
+                  <b>Od 2007 roku</b>
+                  <small>Firma powstała w czerwcu 2007 r. — doświadczenie i konsekwentna inwestycja w sprzęt.</small>
+                </div>
+                <div class="stat">
+                  <b>Do 3 aut jednocześnie</b>
+                  <small>Transport realizowany m.in. Mercedesem Sprinterem oraz pojedynczymi i podwójnymi lawetami.</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="side">
+            <div class="callout">
+              <h3>Awaria lub kolizja? Działamy ekspresowo.</h3>
+              <p>Po przyjęciu zlecenia ruszamy na miejsce zdarzenia i zapewniamy kompleksową obsługę — od holowania po mobilny serwis.</p>
+            </div>
+            <div class="mini">
+              <h3>Zakres usług</h3>
+              <ul>
+                <li>Pomoc drogowa 24h (Polska i Europa)</li>
+                <li>Holowanie aut osobowych i dostawczych</li>
+                <li>Mobilny serwis / wulkanizacja 24h</li>
+                <li>Transport samochodów na terenie UE</li>
+                <li>Wynajem lawet (różne DMC)</li>
+                <li>Samochody zastępcze</li>
+              </ul>
+            </div>
+            <div class="mini">
+              <h3>Priorytet: bezpieczeństwo</h3>
+              <ul>
+                <li>Kontrole sprzętu przed wyjazdem</li>
+                <li>Mocowanie pojazdów pasami i zabezpieczeniami</li>
+                <li>Ubezpieczenie OC przewoźnika</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="oferta">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <div>
+            <h2>Oferta</h2>
+            <p>Najczęściej wybierane usługi TransCar.</p>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <article class="card">
+            <div class="pad">
+              <h3>Pomoc drogowa 24h</h3>
+              <p>Holowanie samochodów osobowych i dostawczych na terenie całej Europy — także przy uszkodzeniach powypadkowych.</p>
+              <div class="tagrow">
+                <span class="tag">24/7</span>
+                <span class="tag">Europa</span>
+                <span class="tag">Holowanie</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="pad">
+              <h3>Mobilny serwis / wulkanizacja</h3>
+              <p>Kompleksowe działania naprawcze w terenie — wsparcie w trasie, gdy liczy się czas i bezpieczeństwo.</p>
+              <div class="tagrow">
+                <span class="tag">Mobilnie</span>
+                <span class="tag">Opony</span>
+                <span class="tag">Naprawy</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="pad">
+              <h3>Transport samochodów (UE)</h3>
+              <p>Bezpieczny transport na terenie Unii Europejskiej — możliwość przewozu 1–3 pojazdów jednocześnie (zależnie od zestawu).</p>
+              <div class="tagrow">
+                <span class="tag">UE</span>
+                <span class="tag">Mercedes Sprinter</span>
+                <span class="tag">1–3 auta</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="pad">
+              <h3>Wynajem lawet</h3>
+              <p>Wypożyczalnia lawet: od lekkich (DMC 1300 kg) po lawety pojedyncze i podwójne dla cięższych aut (do DMC 3500 kg).</p>
+              <div class="tagrow">
+                <span class="tag">1300–3500 DMC</span>
+                <span class="tag">Pojedyncze</span>
+                <span class="tag">Podwójne</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="pad">
+              <h3>Samochody zastępcze</h3>
+              <p>Gdy Twoje auto wymaga naprawy — zapewniamy rozwiązania, które pozwalają kontynuować podróż i obowiązki.</p>
+              <div class="tagrow">
+                <span class="tag">Wygoda</span>
+                <span class="tag">Ciągłość podróży</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="pad">
+              <h3>Realizacje i obsługa zdarzeń</h3>
+              <p>Awaria, kolizja, uszkodzenie opony czy problem techniczny — działamy szybko i pragmatycznie, minimalizując przestój.</p>
+              <div class="tagrow">
+                <span class="tag">Szybki wyjazd</span>
+                <span class="tag">Diagnoza</span>
+                <span class="tag">Transport</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="dlaczego">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <div>
+            <h2>Dlaczego TransCar</h2>
+            <p>Krótko i konkretnie: jak pracujemy.</p>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <article class="card">
+            <div class="pad">
+              <h3>Ekspresowa reakcja</h3>
+              <p>Po przyjęciu zlecenia ruszamy na miejsce zdarzenia — liczy się czas, bezpieczeństwo i minimalizacja kosztów postoju.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="pad">
+              <h3>Szerokie możliwości sprzętowe</h3>
+              <p>Flota i zestawy transportowe dopasowane do potrzeb: od holowania po transport 1–3 aut i wynajem lawet.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="pad">
+              <h3>Bezpieczeństwo ładunku</h3>
+              <p>Standardem jest solidne mocowanie pojazdu i działania minimalizujące ryzyko w transporcie.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="pad">
+              <h3>Jedno miejsce kontaktu</h3>
+              <p>Telefon 24h — szybkie ustalenia, jasny zakres prac i sprawna realizacja.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="lawety">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <div>
+            <h2>Lawety do holowania — zdjęcia</h2>
+            <p>Kliknij zdjęcie, aby powiększyć.</p>
+          </div>
+        </div>
+
+        <div class="gallery" aria-label="Galeria lawet">
+          <figure class="photo" data-full="https://images.unsplash.com/photo-1721320609336-0c2de1428c10?auto=format&fit=crop&w=2200&q=80">
+            <img alt="Laweta / holownik" src="https://images.unsplash.com/photo-1721320609336-0c2de1428c10?auto=format&fit=crop&w=1400&q=80" loading="lazy" />
+            <figcaption class="credit">
+              <span>Zdjęcie: Unsplash</span>
+              <a href="https://unsplash.com/photos/a-washington-state-tow-truck-is-on-the-road-JEMfMd5MI8I" target="_blank" rel="noopener">Źródło</a>
+            </figcaption>
+          </figure>
+
+          <figure class="photo" data-full="https://images.unsplash.com/photo-1722025160353-a85a2e51f7df?auto=format&fit=crop&w=2200&q=80">
+            <img alt="Laweta holująca samochód" src="https://images.unsplash.com/photo-1722025160353-a85a2e51f7df?auto=format&fit=crop&w=1400&q=80" loading="lazy" />
+            <figcaption class="credit">
+              <span>Zdjęcie: Unsplash</span>
+              <a href="https://unsplash.com/photos/a-tow-truck-towing-a-car-on-the-road-HZ_6ktzQWZ0" target="_blank" rel="noopener">Źródło</a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <div>
+            <h2>Kontakt</h2>
+            <p>Szybki kontakt 24h — zadzwoń lub wyślij zapytanie.</p>
+          </div>
+        </div>
+
+        <div class="contact">
+          <div class="card">
+            <div class="pad">
+              <h3>Dane firmy</h3>
+              <ul class="list">
+                <li><span class="k">Firma:</span> TRANS‑CAR Michał Budny</li>
+                <li><span class="k">Adres:</span> 43‑230 Goczałkowice‑Zdrój, ul. Żeromskiego 21</li>
+                <li><span class="k">Telefon:</span> <a href="tel:+48604553295">+48 604 553 295</a></li>
+                <li><span class="k">E‑mail:</span> <a href="mailto:biuro@importsamochodow.com">biuro@importsamochodow.com</a></li>
+                <li><span class="k">WWW:</span> <a href="https://importsamochodow.com/" target="_blank" rel="noopener">importsamochodow.com</a></li>
+              </ul>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px">
+                <a class="btn primary" href="tel:+48604553295">Zadzwoń teraz</a>
+                <a class="btn" href="https://www.google.com/maps?q=43-230%20Gocza%C5%82kowice-Zdr%C3%B3j%20ul.%20%C5%BBeromskiego%2021" target="_blank" rel="noopener">Otwórz mapę</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="pad">
+              <h3>Zapytanie (e‑mail)</h3>
+              <p style="margin:0; color:var(--muted)">Formularz wysyła wiadomość przez Twój program pocztowy (mailto).</p>
+
+              <form id="mailForm">
+                <div>
+                  <label for="name">Imię i nazwisko</label>
+                  <input id="name" name="name" placeholder="Np. Jan Kowalski" required />
+                </div>
+                <div>
+                  <label for="phone">Telefon kontaktowy</label>
+                  <input id="phone" name="phone" placeholder="Np. +48 600 000 000" />
+                </div>
+                <div>
+                  <label for="topic">Temat</label>
+                  <input id="topic" name="topic" placeholder="Np. Pomoc drogowa / transport / wynajem lawety" required />
+                </div>
+                <div>
+                  <label for="msg">Wiadomość</label>
+                  <textarea id="msg" name="msg" placeholder="Opisz lokalizację, typ pojazdu i pilność." required></textarea>
+                </div>
+
+                <button class="btn primary" type="submit">Utwórz e‑mail</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <footer>
+          <div class="wrap" style="padding:0">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between">
+              <span>© <span id="y"></span> TransCar — prezentacja informacyjna.</span>
+              <span>Kolorystyka: jasny żółty + strażacka czerwień.</span>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-label="Podgląd zdjęcia">
+    <div class="modalBox">
+      <button class="close" id="close" aria-label="Zamknij">✕</button>
+      <img id="modalImg" alt="Powiększone zdjęcie" />
+    </div>
+  </div>
+
+  <script>
+    // Rok w stopce
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Aktywna pozycja menu
+    const links = [...document.querySelectorAll('.menu a')];
+    const sections = links
+      .map(a => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
+
+    const setActive = () => {
+      const y = window.scrollY + 140;
+      let current = sections[0]?.id;
+      for (const s of sections) {
+        if (s.offsetTop <= y) current = s.id;
+      }
+      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+    };
+    window.addEventListener('scroll', setActive, {passive:true});
+    setActive();
+
+    // Modal zdjęć
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+    const close = document.getElementById('close');
+
+    document.querySelectorAll('.photo').forEach(el => {
+      el.addEventListener('click', () => {
+        modalImg.src = el.getAttribute('data-full');
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden','false');
+      });
+    });
+    const closeModal = () => {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+      modalImg.src = '';
+    };
+    close.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+    // Mailto formularz
+    document.getElementById('mailForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const topic = document.getElementById('topic').value.trim();
+      const msg = document.getElementById('msg').value.trim();
+
+      const subject = encodeURIComponent(`[TransCar] ${topic}`);
+      const body = encodeURIComponent(
+        `Imię i nazwisko: ${name}\n` +
+        (phone ? `Telefon: ${phone}\n` : '') +
+        `\nWiadomość:\n${msg}\n\n` +
+        `—\nWysłane z prezentacji TransCar`);
+
+      window.location.href = `mailto:biuro@importsamochodow.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
